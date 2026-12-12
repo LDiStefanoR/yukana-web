@@ -1,0 +1,331 @@
+{
+  "categories": [
+    {
+      "id": "para-compartir",
+      "name": "Para compartir",
+      "order": 1,
+      "products": [
+        {
+          "id": "las-croquetas",
+          "name": "Las croquetas (2 uds)",
+          "description": "Pollo al curry, salchichón de Málaga, cochinita pibil.",
+          "price": 3.0,
+          "available": true
+        },
+        {
+          "id": "surtido-croquetas",
+          "name": "Surtido croquetas (6 uds)",
+          "description": "Prueba nuestra variedad artesana de croquetas gourmet.",
+          "price": 8.5,
+          "available": true
+        },
+        {
+          "id": "negros-y-ricos",
+          "name": "Negros y ricos",
+          "description": "Totopos de maíz al carbón con pulled pork, guacamole y topping de crema agria.",
+          "price": 12.0,
+          "available": true
+        },
+        {
+          "id": "teque-teques",
+          "name": "Teque teques",
+          "description": "Bastones de queso fundido acompañados de mermelada de tomate.",
+          "price": 8.0,
+          "available": true
+        },
+        {
+          "id": "alas-de-pollo",
+          "name": "Alas de pollo",
+          "description": "Alitas con salsa BBQ.",
+          "price": 6.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "patatas-bites",
+      "name": "Patatas & bites",
+      "order": 2,
+      "products": [
+        {
+          "id": "patatas-americanas",
+          "name": "Patatas americanas",
+          "description": "Patatas caseras bañadas en abundante cheddar y bacon crujiente.",
+          "price": 9.5,
+          "available": true
+        },
+        {
+          "id": "patatas-parmesanas",
+          "name": "Patatas parmesanas",
+          "description": "Patatas caseras con pulled pork jugoso y lluvia de parmesano.",
+          "price": 11.0,
+          "available": true
+        },
+        {
+          "id": "lagrimas-de-pollo",
+          "name": "Lágrimas de pollo",
+          "description": "Pollo marinado con toque especial crujiente y salsa miel-mostaza.",
+          "price": 7.5,
+          "available": true
+        },
+        {
+          "id": "torreznos-guacamole",
+          "name": "Torreznos con guacamole",
+          "description": "Torreznos súper crujientes servidos con guacamole casero fresco.",
+          "price": 6.5,
+          "available": true
+        },
+        {
+          "id": "nuggets",
+          "name": "Nuggets",
+          "description": "Acompañados de patatas fritas.",
+          "price": 8.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "gourmet-clasicas",
+      "name": "Hamburguesas gourmet · Clásicas",
+      "order": 3,
+      "products": [
+        {
+          "id": "clasica",
+          "name": "Clásica (opción vegana)",
+          "description": "Lechuga, tomate, cebolla morada y ketchup tradicional.",
+          "price": 10.5,
+          "available": true
+        },
+        {
+          "id": "gringa",
+          "name": "Gringa",
+          "description": "Queso cheddar, bacon crujiente y nuestra salsa burger especial.",
+          "price": 11.5,
+          "available": true
+        },
+        {
+          "id": "trufada",
+          "name": "Trufada",
+          "description": "Queso de cabra, bacon, cebolla caramelizada y mayonesa de trufa.",
+          "price": 13.5,
+          "available": true
+        },
+        {
+          "id": "iberica",
+          "name": "Ibérica",
+          "description": "Lechuga, tomate, parmesano, huevo plancha, jamón serrano y ali-oli.",
+          "price": 13.0,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "gourmet-especiales",
+      "name": "Hamburguesas gourmet · Especiales",
+      "order": 4,
+      "products": [
+        {
+          "id": "bourbon",
+          "name": "Bourbon",
+          "description": "Bacon, queso, cebolla crujiente y salsa bourbon.",
+          "price": 12.5,
+          "available": true
+        },
+        {
+          "id": "mexicana",
+          "name": "Mexicana (opción vegana)",
+          "description": "Jalapeños picantes, guacamole casero y cebolla morada.",
+          "price": 11.0,
+          "available": true
+        },
+        {
+          "id": "llave-inglesa",
+          "name": "Llave inglesa",
+          "description": "Doble smash, triple cheddar, triple bacon y salsa burger.",
+          "price": 15.0,
+          "available": true
+        },
+        {
+          "id": "interstelar",
+          "name": "Interstelar",
+          "description": "Carne madurada de wagyu nacional, mostaza Dijon y yema de huevo.",
+          "price": 0,
+          "available": false,
+          "badge": "Próximamente"
+        }
+      ]
+    },
+    {
+      "id": "smash",
+      "name": "Smash burgers",
+      "order": 5,
+      "products": [
+        {
+          "id": "original-smash",
+          "name": "Original smash",
+          "description": "Queso cheddar, pepinillos, cebolla caramelizada, ketchup y mostaza.",
+          "price": 8.5,
+          "available": true
+        },
+        {
+          "id": "guantes",
+          "name": "Guantes",
+          "description": "Setas salteadas y mayo trufa bañadas con un fundido queso supremo.",
+          "price": 11.0,
+          "available": true
+        },
+        {
+          "id": "crispi",
+          "name": "Crispi",
+          "description": "Bacon, aros de cebolla, queso cheddar y cebolla frita con salsa bourbon.",
+          "price": 10.0,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "camperos",
+      "name": "Camperos tradicionales",
+      "order": 6,
+      "products": [
+        {
+          "id": "maravilla",
+          "name": "Maravilla",
+          "description": "Pollo en salsa de almendras y tomate natural.",
+          "price": 7.0,
+          "available": true
+        },
+        {
+          "id": "curry",
+          "name": "Curry",
+          "description": "Pollo al curry con cebolla frita para un toque crujiente.",
+          "price": 7.0,
+          "available": true
+        },
+        {
+          "id": "mixto",
+          "name": "Mixto",
+          "description": "El campero de \"toa la vía\", compi!",
+          "price": 6.0,
+          "available": true
+        },
+        {
+          "id": "cabrito",
+          "name": "Cabrito",
+          "description": "Base de mermelada de tomate, pollo katsu, cebolla caramelizada, queso de cabra y nueces.",
+          "price": 8.5,
+          "available": true
+        },
+        {
+          "id": "serranito",
+          "name": "Serranito",
+          "description": "Lechuga, tomate, cebolla, jamón serrano, queso y pimiento frito.",
+          "price": 7.0,
+          "available": true
+        },
+        {
+          "id": "pollo-lomo",
+          "name": "Pollo/lomo",
+          "description": "Lechuga, tomate, cebolla, jamón y queso con mayonesa.",
+          "price": 6.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "papas-asas",
+      "name": "Papas asás tradicionales",
+      "order": 7,
+      "products": [
+        {
+          "id": "clasica-completa",
+          "name": "Clásica completa",
+          "description": "Ali-oli, zanahoria, maíz, jamón, aceitunas, queso y atún.",
+          "price": 8.5,
+          "available": true
+        },
+        {
+          "id": "pulled-pork-papa",
+          "name": "Pulled pork",
+          "description": "Queso cheddar fundido, salsa BBQ ahumada y cebolla crujiente.",
+          "price": 8.5,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "name": "Postres",
+      "order": 8,
+      "products": [
+        {
+          "id": "brownie",
+          "name": "Brownie de chocolate",
+          "description": "De chocolate intenso con un interior cremoso y fundente.",
+          "price": 5.5,
+          "available": true
+        },
+        {
+          "id": "tarta-queso",
+          "name": "Tarta de queso",
+          "description": "Extremadamente cremosa y con una base crujiente de galleta.",
+          "price": 7.0,
+          "available": true
+        },
+        {
+          "id": "torrija-brioche",
+          "name": "Torrija brioche",
+          "description": "De pan brioche caramelizada, con interior cremoso y acabado dorado.",
+          "price": 8.0,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "order": 9,
+      "products": [
+        {
+          "id": "refresco",
+          "name": "Refresco",
+          "description": "Coca-Cola, Zero, Fanta u otros refrescos.",
+          "price": 2.5,
+          "available": true
+        },
+        {
+          "id": "agua",
+          "name": "Agua",
+          "description": "Agua mineral.",
+          "price": 1.8,
+          "available": true
+        },
+        {
+          "id": "cerveza",
+          "name": "Cerveza",
+          "description": "Cerveza de barril o botellín.",
+          "price": 2.8,
+          "available": true
+        },
+        {
+          "id": "clara",
+          "name": "Clara",
+          "description": "Clara con limón.",
+          "price": 2.8,
+          "available": true
+        },
+        {
+          "id": "cafe",
+          "name": "Café",
+          "description": "Café solo, cortado o con leche.",
+          "price": 1.5,
+          "available": true
+        }
+      ]
+    }
+  ],
+  "whatsapp": "34682938845",
+  "phone": "952749211",
+  "address": "Pl. Gloria Fuertes 3, 29720 La Cala del Moral",
+  "tagline": "Gourmet Burgers"
+}
