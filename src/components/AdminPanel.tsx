@@ -213,13 +213,13 @@ export function AdminPanel() {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-3xl bg-black px-4 py-6 text-white">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto min-h-screen max-w-3xl bg-black px-4 py-6 text-white md:max-w-5xl md:px-6 lg:max-w-6xl lg:px-8">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 md:mb-8">
         <div>
           <p className="text-xs uppercase tracking-widest text-brand-orange">
             Panel interno
           </p>
-          <h1 className="text-2xl font-bold">Yukana · Admin</h1>
+          <h1 className="text-2xl font-bold md:text-3xl">Yukana · Admin</h1>
         </div>
         <div className="flex gap-2">
           <button
@@ -270,6 +270,7 @@ export function AdminPanel() {
             {msg && <span className="self-center text-sm text-white/60">{msg}</span>}
           </div>
 
+          <div className="grid gap-4 lg:grid-cols-2">
           {menu.categories
             .slice()
             .sort((a, b) => a.order - b.order)
@@ -401,16 +402,20 @@ export function AdminPanel() {
                 </div>
               </section>
             ))}
+          </div>
         </div>
       )}
 
       {tab === "pedidos" && (
-        <div className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {!orders.length && (
-            <p className="text-white/60">No hay pedidos web todavía.</p>
+            <p className="text-white/60 md:col-span-2">
+              No hay pedidos web todavía.
+            </p>
           )}
           {orders.map((o) => (
             <article key={o.id} className="card-dark space-y-2 p-4">
+
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold">{o.name}</p>

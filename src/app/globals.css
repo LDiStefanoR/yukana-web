@@ -54,3 +54,19 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
 }
+
+@media (min-width: 768px) {
+  body {
+    background:
+      radial-gradient(1400px 700px at 20% -10%, rgba(0, 96, 96, 0.32), transparent 55%),
+      radial-gradient(1100px 600px at 90% 10%, rgba(255, 69, 78, 0.2), transparent 50%),
+      radial-gradient(900px 500px at 70% 80%, rgba(255, 158, 0, 0.08), transparent 45%),
+      #070707;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-dark:hover {
+    border-color: rgba(255, 158, 0, 0.25);
+  }
+}
