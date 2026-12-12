@@ -16,10 +16,12 @@ npm run dev -- --hostname 0.0.0.0 --port 3000
 ```
 
 - Local: http://localhost:3000
-- Admin: http://localhost:3000/yk-panel  
+- Admin local: http://localhost:3000/yk-panel  
   Contraseña por defecto: `yukana2026` (variable `ADMIN_PASSWORD`)
 
 ## Producción
 
 - Repo: https://github.com/LDiStefanoR/yukana-web
-- Vercel: https://yukana-web.vercel.app
+- Web: https://yukana-web.vercel.app
+- **Admin (oculto):** https://yukana-web.vercel.app/yk-panel
+
