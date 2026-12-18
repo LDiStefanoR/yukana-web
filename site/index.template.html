@@ -27,8 +27,8 @@
 
   <header class="cabecera">
     <div class="envoltura cabecera__fila">
-      <a class="marca" href="#inicio">
-        <img src="img/logo-220.webp" width="108" height="220" alt="" />
+      <a class="marca" href="#inicio" data-logo>
+        <img src="img/logo-220.webp" width="108" height="220" alt="" draggable="false" />
         <span class="marca__texto">Yukana<small>burger</small></span>
       </a>
       <nav class="menu" aria-label="Principal">
@@ -187,29 +187,12 @@
     <a href="https://wa.me/{{wa}}" data-wa="¡Hola, Yukana! Os escribo desde vuestra web: "><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg>WhatsApp</a>
   </div>
 
-  <!-- Opciones de una hamburguesa -->
+  <!-- Preguntas al pedir un plato (se construyen con las «Preguntas» del panel) -->
   <dialog class="hoja" data-opciones aria-labelledby="opciones-titulo">
     <form method="dialog" class="hoja__caja" data-form-opciones>
-      <p class="etiqueta" data-opciones-tipo>Hamburguesa gourmet</p>
+      <p class="etiqueta" data-opciones-tipo>Tu pedido</p>
       <h3 id="opciones-titulo" data-opciones-nombre>Ibérica</h3>
-      <fieldset data-solo="gourmet">
-        <legend>Carne</legend>
-        <label class="opcion"><input type="radio" name="carne" value="lomo de vaca madurada" checked /><span>Lomo de vaca madurada</span></label>
-        <label class="opcion"><input type="radio" name="carne" value="pollo katsu" /><span>Pollo katsu</span></label>
-      </fieldset>
-      <fieldset data-solo="gourmet">
-        <legend>Acompañamiento</legend>
-        <label class="opcion"><input type="radio" name="acomp" value="" data-extra="0" checked /><span>Sola</span></label>
-        <label class="opcion"><input type="radio" name="acomp" value="con patatas" data-extra="1" /><span>Patatas <small>+1,00 €</small></span></label>
-        <label class="opcion"><input type="radio" name="acomp" value="con boniatos" data-extra="1.5" /><span>Boniatos <small>+1,50 €</small></span></label>
-        <label class="opcion"><input type="radio" name="acomp" value="con torreznos" data-extra="2.5" /><span>Torreznos <small>+2,50 €</small></span></label>
-      </fieldset>
-      <fieldset data-solo="smash">
-        <legend>Extras</legend>
-        <label class="opcion"><input type="checkbox" name="doble" value="doble smash" data-extra="2" /><span>Doble smash <small>+2,00 €</small></span></label>
-        <label class="opcion"><input type="checkbox" name="salsa" value="salsa extra" data-extra="0.5" /><span>Salsa extra <small>+0,50 €</small></span></label>
-        <label class="opcion"><input type="checkbox" name="ingrediente" value="ingrediente extra" data-extra="1" /><span>Ingrediente extra <small>+1,00 €</small></span></label>
-      </fieldset>
+      <div data-opciones-campos></div>
       <div class="hoja__pie">
         <button class="boton boton--linea" value="cancelar" type="submit">Cancelar</button>
         <button class="boton boton--degradado" value="ok" type="submit" data-opciones-ok>Añadir · <span data-opciones-precio>13,00 €</span></button>
@@ -253,6 +236,6 @@
   </svg>
 
   <!--@DATOS-->
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

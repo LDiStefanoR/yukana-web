@@ -103,3 +103,36 @@ main { max-width: 980px; margin: 0 auto; padding: 16px 14px 120px; display: grid
 .aviso.visible { opacity: 1; transform: translate(-50%, 0); }
 .aviso.mal { background: var(--mal); color: #fff; }
 .error { color: var(--mal); margin: 0; min-height: 1.2em; text-align: center; font-size: .9rem; }
+
+/* Listas (secciones, productos, acompañantes) */
+.lista { display: grid; gap: 8px; }
+.fila { display: flex; align-items: center; gap: 6px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 4px 8px 4px 0; }
+.fila.oculta { opacity: .7; border-style: dashed; }
+.fila__main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 10px 12px; background: none; border: 0; text-align: left; cursor: pointer; }
+.fila__main b { font: 800 italic 1.15rem/1.1 var(--titular); text-transform: uppercase; }
+.fila__main b small { font: 400 .85rem var(--texto); text-transform: none; font-style: normal; color: var(--gris); }
+.fila__main > small { flex-basis: 100%; color: var(--gris); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.precio { font-weight: 600; white-space: nowrap; color: var(--amarillo); }
+.filtros { display: grid; gap: 10px; align-items: end; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .filtros { grid-template-columns: 1fr 1.4fr auto; } }
+.filtros .campo select, .filtros .campo input { width: 100%; padding: 10px 11px; border-radius: 9px; border: 1px solid var(--borde); background: var(--negro); color: var(--tiza); }
+
+/* Ventanas emergentes */
+.modal { padding: 0; border: 1px solid var(--borde); border-radius: 18px; background: var(--tarjeta); color: var(--tiza); width: min(560px, calc(100% - 20px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgb(0 0 0 / .72); }
+.modal__cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--borde); }
+.modal__cab h2 { font-size: 1.5rem; }
+.modal__cuerpo { padding: 16px; display: grid; gap: 14px; overflow-y: auto; min-height: 0; }
+.modal__pie { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--borde); background: var(--tarjeta2); }
+.modal__pie > span { flex: 1; }
+.etq { display: block; font-size: .85rem; color: var(--gris); margin-bottom: 4px; }
+.chk--col { flex-direction: column; gap: 10px; margin-top: 8px; }
+.chk--col small { color: var(--gris); }
+details { border: 1px dashed var(--borde); border-radius: 10px; padding: 8px 12px; }
+details summary { cursor: pointer; color: var(--gris); font-weight: 600; }
+details[open] summary { margin-bottom: 10px; }
+.items { display: grid; gap: 8px; margin: 6px 0; }
+.item { display: grid; grid-template-columns: 1fr 78px auto auto auto; gap: 6px; align-items: center; }
+.item input { width: 100%; min-width: 0; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--borde); background: var(--negro); color: var(--tiza); }
+.modal .campo input, .modal .campo select, .modal .campo textarea { width: 100%; }

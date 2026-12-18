@@ -37,3 +37,5 @@
 
 /* Lo que lleva el atributo hidden nunca se ve (aunque su clase ponga display). */
 [hidden] { display: none !important; }
+
+.marca, .marca img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }

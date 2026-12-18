@@ -172,11 +172,42 @@
   }
 
   // Botones «+» de la carta
-  const dlgOpc = $("[data-opciones]"), formOpc = $("[data-form-opciones]");
+  // Las preguntas de cada sección (carne, acompañamiento, extras, «¿quieres quitar algo?»…) vienen del panel.
+  const dlgOpc = $("[data-opciones]"), formOpc = $("[data-form-opciones]"), campos = $("[data-opciones-campos]");
   let platoAbierto = null;
+  const PREG = DATOS.preguntas || {};
+  function construirPreguntas(ids) {
+    campos.textContent = "";
+    ids.forEach((id, n) => {
+      const g = PREG[id];
+      if (!g) return;
+      const fs = document.createElement("fieldset");
+      const lg = document.createElement("legend");
+      lg.textContent = g.pregunta;
+      fs.appendChild(lg);
+      const una = g.tipo !== "varias";
+      const nombre = `p${n}`;
+      const fila = (valor, texto, extra, marcado) => {
+        const lab = document.createElement("label");
+        lab.className = "opcion";
+        const inp = document.createElement("input");
+        inp.type = una ? "radio" : "checkbox";
+        inp.name = nombre; inp.value = valor; inp.dataset.extra = String((extra || 0) / 100);
+        inp.checked = !!marcado;
+        const sp = document.createElement("span");
+        sp.textContent = texto;
+        if (extra) { const sm = document.createElement("small"); sm.textContent = ` +${euros(extra / 100)}`; sp.appendChild(sm); }
+        lab.append(inp, sp);
+        fs.appendChild(lab);
+      };
+      if (una && g.vacio_texto) fila("", g.vacio_texto, 0, true);
+      g.items.forEach((it, i) => fila(it.nombre, it.nombre, it.extra_cent, una && !g.vacio_texto && i === 0));
+      campos.appendChild(fs);
+    });
+  }
   function precioOpciones() {
     const base = parseFloat(platoAbierto.dataset.precio);
-    const extra = $$("input:checked", formOpc).filter((i) => !i.closest("fieldset").hidden).reduce((s, i) => s + parseFloat(i.dataset.extra || 0), 0);
+    const extra = $$("input:checked", formOpc).reduce((s, i) => s + parseFloat(i.dataset.extra || 0), 0);
     return base + extra;
   }
   formOpc.addEventListener("change", () => { $("[data-opciones-precio]").textContent = euros(precioOpciones()); });
@@ -184,19 +215,19 @@
     const plato = b.closest(".plato");
     if (!plato.dataset.precio) return;
     b.classList.remove("hecho"); void b.offsetWidth; b.classList.add("hecho");
-    const tipo = plato.dataset.tipo;
-    if (!tipo || typeof dlgOpc.showModal !== "function") { anadir(plato.dataset.nombre, "", parseFloat(plato.dataset.precio)); return; }
+    const ids = (plato.dataset.preguntas || "").split(",").filter((id) => PREG[id]);
+    if (!ids.length || typeof dlgOpc.showModal !== "function") { anadir(plato.dataset.nombre, "", parseFloat(plato.dataset.precio)); return; }
     platoAbierto = plato;
-    formOpc.reset();
-    $$("fieldset", formOpc).forEach((f) => (f.hidden = f.dataset.solo !== tipo));
-    $("[data-opciones-tipo]").textContent = tipo === "gourmet" ? "Hamburguesa gourmet" : "Smash burger";
+    construirPreguntas(ids);
+    $("[data-opciones-tipo]").textContent = plato.dataset.seccion || "Tu pedido";
     $("[data-opciones-nombre]").textContent = plato.dataset.nombre;
     $("[data-opciones-precio]").textContent = euros(precioOpciones());
+    dlgOpc.returnValue = ""; // si se cierra con Esc no se añade nada
     dlgOpc.showModal();
   }));
   dlgOpc.addEventListener("close", () => {
     if (dlgOpc.returnValue !== "ok" || !platoAbierto) return;
-    const detalle = $$("input:checked", formOpc).filter((i) => !i.closest("fieldset").hidden && i.value).map((i) => i.value).join(", ");
+    const detalle = $$("input:checked", formOpc).filter((i) => i.value).map((i) => i.value).join(", ");
     anadir(platoAbierto.dataset.nombre, detalle, precioOpciones());
     platoAbierto = null;
   });
@@ -278,6 +309,23 @@
       const texto = `¡Hola, Yukana! Quería reservar mesa:\n\nNombre: ${formRes.nombre.value.trim()}\nPersonas: ${formRes.personas.value}\nDía: ${selDia.selectedOptions[0].textContent}\nHora: ${selHora.value}\n\n¿Me confirmáis? ¡Gracias!`;
       window.open(enlaceWa(texto), "_blank", "noopener");
     });
+  }
+
+  // ── Acceso oculto: mantener pulsado el logo 3 segundos abre el login (/app) ──
+  const logo = $("[data-logo]");
+  if (logo) {
+    let reloj = null, abierto = false, x0 = 0, y0 = 0;
+    const parar = () => { clearTimeout(reloj); reloj = null; };
+    logo.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      abierto = false; x0 = e.clientX; y0 = e.clientY;
+      parar();
+      reloj = setTimeout(() => { abierto = true; location.href = "/app"; }, 3000);
+    });
+    logo.addEventListener("pointermove", (e) => { if (reloj && Math.hypot(e.clientX - x0, e.clientY - y0) > 12) parar(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => logo.addEventListener(ev, parar));
+    logo.addEventListener("contextmenu", (e) => e.preventDefault()); // en el móvil, la pulsación larga no abre el menú de imagen
+    logo.addEventListener("click", (e) => { if (abierto) e.preventDefault(); });
   }
 
   $$("[data-anio]").forEach((s) => (s.textContent = new Date().getFullYear()));

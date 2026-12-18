@@ -3,14 +3,15 @@
 La web de Yukana Burger (carta, promociones, pedido por WhatsApp, reserva de mesa) con un **panel de administración propio** para cambiar secciones, productos, precios, promociones, horario y contacto sin tocar código.
 
 - Web pública: https://yukana.es
-- Panel (oculto, no está enlazado en la web): https://yukana.es/yk-panel
+- Panel (oculto): https://yukana.es/app, o mantener pulsado el logo de la web durante 3 segundos.
+- El panel tiene cinco pestañas: Secciones, Productos, Acompañantes (preguntas que se hacen al pedir: carne, extras, «¿quieres quitar algo?»…), Promociones y Horario y datos.
 
 ## Cómo está hecha
 
 - Diseño y página de la web anterior (grafiti, pared de ladrillo, colores rosa/turquesa/naranja), sin frameworks.
 - **Todo el contenido vive en un único archivo: `data/contenido.json`** (carta, promociones, horario, contacto).
 - La página se genera con ese archivo (`lib/render.js` + `site/index.template.html`), así carga rápido y Google ve la carta completa.
-- El panel (`site/yk-panel/`) edita ese archivo a través de `api/` (login con contraseña, sesión firmada de 12 h).
+- El panel (`site/app/`) edita ese archivo a través de `api/` (login con contraseña, sesión firmada de 12 h).
 
 ```
 data/contenido.json     ← el contenido (lo que edita el panel)
@@ -26,7 +27,7 @@ Requisitos: Node 20 o superior. No hay dependencias que instalar.
 
 ```bash
 copy .env.example .env.local      # y pon tu ADMIN_PASSWORD y ADMIN_SECRET
-npm run dev                       # http://localhost:3000   ·   panel: /yk-panel
+npm run dev                       # http://localhost:3000   ·   panel: /app
 ```
 
 En local el panel guarda directamente en `data/contenido.json`; la web local se repinta en cada recarga.

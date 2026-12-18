@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Servidor local: la misma web y el mismo panel que en Vercel.
- *   npm run dev   →   http://localhost:3000   (panel: /yk-panel)
+ *   npm run dev   →   http://localhost:3000   (panel: /app)
  * La página se pinta en cada petición con data/contenido.json, así que lo que guardas en el panel se ve al recargar.
  */
 const fs = require("fs");
@@ -57,7 +57,7 @@ const servidor = http.createServer(async (req, res) => {
       const plantilla = fs.readFileSync(path.join(SITE, "index.template.html"), "utf8");
       return enviar(res, 200, TIPOS[".html"], renderIndex(plantilla, contenido));
     }
-    if (ruta === "/yk-panel" || ruta === "/yk-panel/") ruta = "/yk-panel/index.html";
+    if (ruta === "/app" || ruta === "/app/") ruta = "/app/index.html";
 
     const archivo = path.normalize(path.join(SITE, ruta));
     if (!archivo.startsWith(SITE + path.sep) || path.basename(archivo) === "index.template.html") return enviar(res, 404, TIPOS[".txt"], "No encontrado");
@@ -72,5 +72,5 @@ const servidor = http.createServer(async (req, res) => {
 const PUERTO = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 servidor.listen(PUERTO, HOST, () => {
-  console.log(`Yukana · http://localhost:${PUERTO}   panel: http://localhost:${PUERTO}/yk-panel`);
+  console.log(`Yukana · http://localhost:${PUERTO}   panel: http://localhost:${PUERTO}/app`);
 });
