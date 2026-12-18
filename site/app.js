@@ -235,7 +235,6 @@
   // Abrir y enviar el pedido
   const dlgPed = $("[data-pedido]");
   $$("[data-abrir-pedido]").forEach((b) => b.addEventListener("click", () => {
-    rellenarHoras($("[data-horas-recogida]"), new Date(), 30, 15);
     if (typeof dlgPed.showModal === "function") dlgPed.showModal();
   }));
   $("[data-vaciar]").addEventListener("click", () => { pedido.length = 0; pintarPedido(); });
@@ -243,10 +242,9 @@
     const f = $("[data-form-pedido]");
     const lineas = pedido.map((l) => `${l.cantidad} × ${l.nombre}${l.detalle ? ` (${l.detalle})` : ""} — ${euros(l.precio * l.cantidad)}`);
     const total = pedido.reduce((s, l) => s + l.cantidad * l.precio, 0);
-    const sel = f.hora.selectedOptions[0];
+    // Sin hora: es para recoger lo antes posible y los detalles se acuerdan por WhatsApp
     const partes = ["¡Hola, Yukana! Os hago un pedido para recoger:", "", ...lineas, "", `Total: ${euros(total)}`];
     if (f.nombre.value.trim()) partes.push(`A nombre de: ${f.nombre.value.trim()}`);
-    if (sel) partes.push(`Recogida: ${sel.textContent}`);
     if (f.nota.value.trim()) partes.push(`Nota: ${f.nota.value.trim()}`);
     window.open(enlaceWa(partes.join("\n")), "_blank", "noopener");
   });
@@ -256,29 +254,6 @@
     const a = minutos(x), b = minutos(y);
     return [a, b <= a ? b + 1440 : b];
   });
-  // Opciones de «hoy a las 21:15», «mañana a las 13:30»… solo dentro del horario.
-  function franjas(desde, margen, paso, cuantas = 40) {
-    const salida = [];
-    const base = new Date(desde); base.setSeconds(0, 0);
-    const inicio = base.getHours() * 60 + base.getMinutes() + margen;
-    for (let i = 0; i < 7 && salida.length < cuantas; i++) {
-      const fecha = new Date(base); fecha.setDate(base.getDate() + i);
-      const dia = fecha.getDay();
-      for (const [a, b] of tramosFecha(fecha)) {
-        for (let m = a; m <= b - paso; m += paso) {
-          if (i === 0 && m < inicio) continue;
-          salida.push({ i, dia, m, texto: `${cuando(i, dia)} a las ${hora(m)}${m >= 1440 ? " (madrugada)" : ""}` });
-          if (salida.length >= cuantas) break;
-        }
-      }
-    }
-    return salida;
-  }
-  function rellenarHoras(select, desde, margen, paso) {
-    select.textContent = "";
-    franjas(desde, margen, paso).forEach((f) => select.add(new Option(f.texto.charAt(0).toUpperCase() + f.texto.slice(1), `${f.i}|${f.m}`)));
-  }
-
   // ── Reserva de mesa ──
   const formRes = $("[data-reserva]");
   if (formRes) {
