@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hamburguesería gourmet en La Cala del Moral · Smash y camperos | Yukana Burger</title>
+  <meta name="description" content="Yukana Burger: hamburguesas gourmet, smash burgers, camperos y papas asás en la Plaza Gloria Fuertes de La Cala del Moral. Mira la carta con precios y pide por WhatsApp para recoger." />
+  <link rel="canonical" href="https://yukana.es/" />
+  <meta name="theme-color" content="#0c0c0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yukana Burger · Hamburguesería gourmet en La Cala del Moral" />
+  <meta property="og:description" content="Smash, gourmet, camperos y papas asás. Carta con precios y pedidos por WhatsApp." />
+  <meta property="og:image" content="https://yukana.es/img/iberica-640.webp" />
+  <link rel="preload" href="fuentes/barlow-condensed-800i.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fuentes/knewave.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="img/logo-440.webp" as="image" fetchpriority="high" />
+  <link rel="icon" href="img/logo-220.webp" type="image/webp" />
+  <link rel="stylesheet" href="estilos.css?v=2" />
+  <link rel="stylesheet" href="extra.css?v=1" />
+  <!--@JSONLD-->
+</head>
+<body>
+  <a class="saltar" href="#carta">Saltar a la carta</a>
+
+  <!-- ── Cabecera ─────────────────────────────────────── -->
+  <!--@BANNER-->
+
+  <header class="cabecera">
+    <div class="envoltura cabecera__fila">
+      <a class="marca" href="#inicio">
+        <img src="img/logo-220.webp" width="108" height="220" alt="" />
+        <span class="marca__texto">Yukana<small>burger</small></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#carta">Carta</a>
+        <!--@NAV_PROMO-->
+        <a href="#nosotros">Nosotros</a>
+        <a href="#donde">Dónde</a>
+      </nav>
+      <div class="cabecera__acciones">
+        <a class="boton boton--wa" aria-label="WhatsApp" href="https://wa.me/{{wa}}" data-wa="¡Hola, Yukana! Os escribo desde vuestra web: ">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg><span>WhatsApp</span>
+        </a>
+        <button class="boton boton--pedido" type="button" data-abrir-pedido aria-label="Ver tu pedido">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bolsa" /></svg>
+          <span class="contador" data-contador hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ── Portada: la pared ────────────────────────────── -->
+    <section class="portada" aria-labelledby="titulo">
+      <span class="spray spray--rosa" style="--x: 6%; --y: 14%; --t: 260px" aria-hidden="true"></span>
+      <span class="spray spray--amarillo spray--b" style="--x: 78%; --y: 6%; --t: 200px" aria-hidden="true"></span>
+      <span class="spray spray--turquesa" style="--x: 64%; --y: 70%; --t: 300px" aria-hidden="true"></span>
+      <div class="envoltura portada__fila">
+        <div class="portada__texto">
+          <p class="estado" data-estado><span class="estado__punto"></span><span data-estado-texto>{{estado_inicial}}</span></p>
+          <h1 id="titulo">
+            <span class="h1__chico">Hamburguesería gourmet</span>
+            <span class="h1__grande">en La Cala del Moral</span>
+          </h1>
+          <p class="tag" aria-hidden="true">¡Esto es Yukana!</p>
+        </div>
+        <div class="portada__cuerpo">
+          <p class="portada__lead">Carne bien marcada, pan brioche y combinaciones que no pasan desapercibidas. Smash, gourmet, camperos de los de siempre y papas asás. Para comer aquí, en la plaza, o para llevártelo a casa.</p>
+          <div class="portada__botones">
+            <a class="boton boton--grande boton--degradado" href="#carta">Ver la carta</a>
+            <a class="boton boton--grande boton--linea" href="#reservar">Reservar mesa</a>
+          </div>
+        </div>
+        <div class="portada__arte">
+          <img class="portada__logo" src="img/logo-440.webp" width="217" height="440" alt="Logo de Yukana Burger, pintado en grafiti" fetchpriority="high" />
+          <figure class="pegatina">
+            <img src="img/iberica-480.webp" srcset="img/iberica-480.webp 480w, img/iberica-640.webp 640w" sizes="(max-width: 860px) 62vw, 300px" width="480" height="604" alt="La Ibérica de Yukana: carne, jamón crujiente y huevo a la plancha con la yema rota" />
+            <figcaption><b>La Ibérica</b><span class="precio">{{precio_iberica}}</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta -->
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista">
+        <span>Smash burgers</span><span>Gourmet</span><span>Camperos</span><span>Papas asás</span><span>Croquetas</span><span>Street food</span>
+        <span>Smash burgers</span><span>Gourmet</span><span>Camperos</span><span>Papas asás</span><span>Croquetas</span><span>Street food</span>
+      </div>
+    </div>
+
+    <!-- ── Promociones ───────────────────────────────────── -->
+    <!--@PROMOS-->
+
+    <!-- ── Carta ─────────────────────────────────────────── -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="envoltura">
+        <header class="seccion-cabeza">
+          <p class="etiqueta">Carta de productos</p>
+          <h2 id="carta-titulo" class="titulo-tag">La carta</h2>
+          <p>Toca el <b>+</b> para ir montando tu pedido y mándanoslo por WhatsApp para recogerlo. {{nota_iva}}</p>
+        </header>
+
+        <nav class="pestanas" aria-label="Partes de la carta">
+          <!--@PESTANAS-->
+        </nav>
+
+        <!--@CARTA-->
+        <!--@NOTA_CARTA-->
+      </div>
+    </section>
+
+    <!-- ── Nosotros ──────────────────────────────────────── -->
+    <section class="nosotros" id="nosotros" aria-labelledby="nosotros-titulo">
+      <div class="envoltura nosotros__fila">
+        <figure class="nosotros__foto">
+          <img src="img/socios-480.webp" srcset="img/socios-480.webp 480w, img/socios-640.webp 640w" sizes="(max-width: 860px) 84vw, 400px" width="480" height="668" alt="Los dos chicos de Yukana con gafas de colores, haciendo un corazón alrededor del logo" loading="lazy" />
+        </figure>
+        <div class="nosotros__texto">
+          <p class="etiqueta">Nosotros</p>
+          <h2 id="nosotros-titulo"><span class="titulo-tag">«Quillo, tengo una idea…»</span></h2>
+          <p class="nosotros__lead">Y aquí estamos.</p>
+          <p>Yukana empezó con la ilusión de unos chicos que buscaban una oportunidad para crecer, aprender y construir un futuro en la hostelería. Los comienzos no fueron fáciles: hubo dudas, días complicados y mucho trabajo detrás. Pero decidimos seguir apostando.</p>
+          <p>Cada plato que sale de nuestra cocina lleva un poquito de todo eso: ilusión, trabajo y ganas de hacer las cosas bien. Hamburguesas para disfrutar, repetir y, si hace falta, chuparse los dedos sin ningún tipo de vergüenza.</p>
+          <p class="firma">A los que todavía no nos conocéis… os esperamos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Dónde y cuándo ───────────────────────────────── -->
+    <section class="donde envoltura" id="donde" aria-labelledby="donde-titulo">
+      <div class="donde__tarjeta">
+        <p class="etiqueta">Dónde estamos</p>
+        <h2 id="donde-titulo">{{direccion}}</h2>
+        <p>{{localidad_linea}}</p>
+        <div class="donde__botones">
+          <a class="boton boton--degradado" href="{{mapa}}" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mapa" /></svg>Cómo llegar
+          </a>
+          <a class="boton boton--linea" href="https://wa.me/{{wa}}" data-wa="¡Hola, Yukana! Os escribo desde vuestra web: ">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg><span>{{whatsapp_txt}}</span>
+          </a>
+        </div>
+      </div>
+      <div class="donde__tarjeta">
+        <p class="etiqueta">Horario</p>
+        <h2 class="h2-chica">Cuándo abrimos</h2>
+        <dl class="horario" data-horario><!--@HORARIO--></dl>
+        <ul class="especiales" data-especiales><!--@ESPECIALES--></ul>
+      </div>
+    </section>
+
+    <!-- ── Reservar mesa ─────────────────────────────────── -->
+    <section class="reservar envoltura" id="reservar" aria-labelledby="reservar-titulo">
+      <div class="reservar__caja">
+        <div>
+          <p class="etiqueta">Para comer aquí</p>
+          <h2 id="reservar-titulo" class="titulo-tag">Guárdanos una mesa</h2>
+          <p>Dinos cuántos sois y cuándo venís, y te lo mandamos por WhatsApp. Te contestamos para confirmarlo.</p>
+        </div>
+        <form class="formulario" data-reserva>
+          <label>Nombre<input name="nombre" autocomplete="given-name" required /></label>
+          <label>Personas<input name="personas" type="number" min="1" max="30" value="2" inputmode="numeric" required /></label>
+          <label>Día<select name="dia" data-dias-reserva required></select></label>
+          <label>Hora<select name="hora" data-horas-reserva required></select></label>
+          <button class="boton boton--degradado boton--grande" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg>Mandar por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura pie__fila">
+      <img src="img/logo-220.webp" width="54" height="110" alt="" loading="lazy" />
+      <p>© <span data-anio>2026</span> Yukana Burger · Hamburguesería gourmet en La Cala del Moral</p>
+      <nav aria-label="Legal y redes"><!--@REDES--><a href="#">Aviso legal</a><a href="#">Privacidad</a></nav>
+      <p class="pie__credito">Propuesta de diseño: <a href="https://andasolu.es" rel="noopener">Andasolu</a></p>
+    </div>
+  </footer>
+
+  <!-- Barra fija en el móvil -->
+  <div class="barra-movil">
+    <a href="#carta"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-carta" /></svg>Carta</a>
+    <button type="button" data-abrir-pedido><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bolsa" /></svg>Pedido <span class="contador" data-contador hidden>0</span></button>
+    <a href="https://wa.me/{{wa}}" data-wa="¡Hola, Yukana! Os escribo desde vuestra web: "><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg>WhatsApp</a>
+  </div>
+
+  <!-- Opciones de una hamburguesa -->
+  <dialog class="hoja" data-opciones aria-labelledby="opciones-titulo">
+    <form method="dialog" class="hoja__caja" data-form-opciones>
+      <p class="etiqueta" data-opciones-tipo>Hamburguesa gourmet</p>
+      <h3 id="opciones-titulo" data-opciones-nombre>Ibérica</h3>
+      <fieldset data-solo="gourmet">
+        <legend>Carne</legend>
+        <label class="opcion"><input type="radio" name="carne" value="lomo de vaca madurada" checked /><span>Lomo de vaca madurada</span></label>
+        <label class="opcion"><input type="radio" name="carne" value="pollo katsu" /><span>Pollo katsu</span></label>
+      </fieldset>
+      <fieldset data-solo="gourmet">
+        <legend>Acompañamiento</legend>
+        <label class="opcion"><input type="radio" name="acomp" value="" data-extra="0" checked /><span>Sola</span></label>
+        <label class="opcion"><input type="radio" name="acomp" value="con patatas" data-extra="1" /><span>Patatas <small>+1,00 €</small></span></label>
+        <label class="opcion"><input type="radio" name="acomp" value="con boniatos" data-extra="1.5" /><span>Boniatos <small>+1,50 €</small></span></label>
+        <label class="opcion"><input type="radio" name="acomp" value="con torreznos" data-extra="2.5" /><span>Torreznos <small>+2,50 €</small></span></label>
+      </fieldset>
+      <fieldset data-solo="smash">
+        <legend>Extras</legend>
+        <label class="opcion"><input type="checkbox" name="doble" value="doble smash" data-extra="2" /><span>Doble smash <small>+2,00 €</small></span></label>
+        <label class="opcion"><input type="checkbox" name="salsa" value="salsa extra" data-extra="0.5" /><span>Salsa extra <small>+0,50 €</small></span></label>
+        <label class="opcion"><input type="checkbox" name="ingrediente" value="ingrediente extra" data-extra="1" /><span>Ingrediente extra <small>+1,00 €</small></span></label>
+      </fieldset>
+      <div class="hoja__pie">
+        <button class="boton boton--linea" value="cancelar" type="submit">Cancelar</button>
+        <button class="boton boton--degradado" value="ok" type="submit" data-opciones-ok>Añadir · <span data-opciones-precio>13,00 €</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tu pedido -->
+  <dialog class="hoja hoja--pedido" data-pedido aria-labelledby="pedido-titulo">
+    <form method="dialog" class="hoja__caja" data-form-pedido>
+      <div class="hoja__cabeza">
+        <h3 id="pedido-titulo" class="titulo-tag">Tu pedido</h3>
+        <button class="cerrar" type="submit" value="cerrar" aria-label="Cerrar">×</button>
+      </div>
+      <p class="vacio" data-vacio>Todavía no has añadido nada. Toca el <b>+</b> de la carta.</p>
+      <ul class="lineas" data-lineas></ul>
+      <div class="total" data-total-fila hidden><span>Total</span><b data-total>0,00 €</b></div>
+      <div class="pedido__datos" data-datos hidden>
+        <label>Nombre<input name="nombre" autocomplete="given-name" /></label>
+        <label>Recoger a las<select name="hora" data-horas-recogida></select></label>
+        <label class="ancho">Algo que debamos saber<input name="nota" placeholder="Sin cebolla, alergias…" /></label>
+        <p class="aviso">El pedido se manda por WhatsApp desde tu móvil y queda hecho cuando te lo confirmemos. Si tienes alguna alergia, dínoslo.</p>
+      </div>
+      <div class="hoja__pie">
+        <button class="boton boton--linea" type="button" data-vaciar hidden>Vaciar</button>
+        <button class="boton boton--degradado boton--grande" type="button" data-enviar-pedido hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa" /></svg>Pedir por WhatsApp
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso-flotante" data-toast role="status" aria-live="polite"></div>
+
+  <!-- Iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.42l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.3z"/></symbol>
+    <symbol id="i-bolsa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-carta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></g></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  </svg>
+
+  <!--@DATOS-->
+  <script src="app.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* Añadidos sobre estilos.css: banner de promoción, días especiales, etiquetas y platos no disponibles. */
+
+.c-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
+  padding: 10px 16px;
+  background: var(--degradado) border-box; color: #111;
+  text-align: center; font-weight: 600;
+}
+.c-banner[hidden] { display: none; }
+.c-banner__texto { margin: 0; }
+.c-banner__titulo { font: 800 italic 1.15rem/1.1 var(--titular); text-transform: uppercase; letter-spacing: .03em; }
+.c-banner__boton { font-weight: 700; padding: 6px 14px; border-radius: 999px; background: rgb(0 0 0 / .82); color: #fff; text-decoration: none; }
+
+.especiales { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.especiales:empty { display: none; }
+.c-especial { padding: 8px 12px; border-radius: 10px; background: rgb(255 47 136 / .12); font-size: .95rem; }
+.c-especial strong { color: var(--rosa); }
+.c-especial--nota { background: transparent; padding: 0; color: var(--gris); font-size: .85rem; }
+
+.c-etiqueta {
+  display: inline-block; vertical-align: middle; margin-left: 4px;
+  font: 800 italic .8rem/1 var(--titular); text-transform: uppercase;
+  padding: 3px 7px; border-radius: 6px; background: var(--turquesa); color: #111;
+}
+.c-etiqueta--libre { background: var(--amarillo); }
+.c-nota { margin-top: 18px; }
+
+/* Plato agotado o «próximamente» */
+.plato--agotado h4 { color: var(--gris); }
+.plato--agotado .precio { color: var(--rosa); font-size: 1.05rem; }
+.mas:disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
+
+/* Varias promociones: una debajo de otra */
+.promo { display: grid; gap: 28px; }
+.promo__cartel:nth-child(even) { transform: rotate(1deg); }
+.promo__cartel .boton { margin-top: 6px; }
+
+/* Lo que lleva el atributo hidden nunca se ve (aunque su clase ponga display). */
+[hidden] { display: none !important; }

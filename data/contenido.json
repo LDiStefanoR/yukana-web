@@ -1,0 +1,654 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-18T18:17:16.464Z",
+  "promociones": [
+    {
+      "id": "plan-perfecto",
+      "activa": true,
+      "banner": false,
+      "titulo": "El plan perfecto",
+      "dias_texto": "Viernes, sábados y domingos · de 14:00 a 16:00",
+      "texto": "Con tu **hamburguesa gourmet**, las **patatas fritas y una bebida** van incluidas.",
+      "destacado": "¡Gratis!",
+      "dias": [
+        5,
+        6,
+        0
+      ],
+      "hora_desde": "14:00",
+      "hora_hasta": "16:00",
+      "desde": "",
+      "hasta": "",
+      "enlace": "",
+      "enlace_texto": ""
+    }
+  ],
+  "catalogo": {
+    "iva_incluido": true,
+    "nota": "¿Alergias o intolerancias? Pregúntanos antes de pedir y te decimos los alérgenos de cada plato.",
+    "categorias": [
+      {
+        "id": "compartir",
+        "nombre": "Para compartir",
+        "corto": "Para compartir",
+        "color": "rosa",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "las-croquetas",
+            "nombre": "Las croquetas",
+            "detalle": "2 uds",
+            "descripcion": "Pollo al curry, salchichón de Málaga, cochinita pibil.",
+            "precio_cent": 300,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "surtido-croquetas",
+            "nombre": "Surtido de croquetas",
+            "detalle": "6 uds",
+            "descripcion": "Prueba nuestra variedad artesana de croquetas gourmet.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "negros-y-ricos",
+            "nombre": "Negros y ricos",
+            "detalle": "",
+            "descripcion": "Totopos de maíz al carbón con pulled pork, guacamole y topping de crema agria.",
+            "precio_cent": 1200,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": true,
+            "etiqueta": ""
+          },
+          {
+            "id": "teque-teques",
+            "nombre": "Teque teques",
+            "detalle": "",
+            "descripcion": "Bastones de queso fundido acompañados de mermelada de tomate.",
+            "precio_cent": 800,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "alas-de-pollo",
+            "nombre": "Alas de pollo",
+            "detalle": "",
+            "descripcion": "Alitas con salsa BBQ.",
+            "precio_cent": 650,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "patatas-bites",
+        "nombre": "Patatas & bites",
+        "corto": "Patatas",
+        "color": "turquesa",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "patatas-americanas",
+            "nombre": "Patatas americanas",
+            "detalle": "",
+            "descripcion": "Patatas caseras bañadas en abundante cheddar y bacon crujiente.",
+            "precio_cent": 950,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "patatas-parmesanas",
+            "nombre": "Patatas parmesanas",
+            "detalle": "",
+            "descripcion": "Patatas caseras con pulled pork jugoso y lluvia de parmesano.",
+            "precio_cent": 1100,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "lagrimas-de-pollo",
+            "nombre": "Lágrimas de pollo",
+            "detalle": "",
+            "descripcion": "Pollo marinado con toque especial crujiente y salsa miel-mostaza.",
+            "precio_cent": 750,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "torreznos-guacamole",
+            "nombre": "Torreznos con guacamole",
+            "detalle": "",
+            "descripcion": "Torreznos súper crujientes servidos con guacamole casero fresco.",
+            "precio_cent": 650,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "nuggets",
+            "nombre": "Nuggets",
+            "detalle": "",
+            "descripcion": "Acompañados de patatas fritas.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "gourmet",
+        "nombre": "Hamburguesas gourmet",
+        "corto": "Gourmet",
+        "color": "turquesa",
+        "nota": "Elige entre **lomo de vaca madurada** o **pollo katsu**. Acompáñala con patatas (+1,00 €), boniatos (+1,50 €) o torreznos (+2,50 €).",
+        "opciones": "gourmet",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "clasica",
+            "nombre": "Clásica",
+            "detalle": "opción vegana",
+            "descripcion": "Lechuga, tomate, cebolla morada y ketchup tradicional.",
+            "precio_cent": 1050,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "gringa",
+            "nombre": "Gringa",
+            "detalle": "",
+            "descripcion": "Queso cheddar, bacon crujiente y nuestra salsa burger especial.",
+            "precio_cent": 1150,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "trufada",
+            "nombre": "Trufada",
+            "detalle": "",
+            "descripcion": "Queso de cabra, bacon, cebolla caramelizada y mayonesa de trufa.",
+            "precio_cent": 1350,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "iberica",
+            "nombre": "Ibérica",
+            "detalle": "",
+            "descripcion": "Lechuga, tomate, parmesano, huevo plancha, jamón serrano y ali-oli.",
+            "precio_cent": 1300,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": true,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "gourmet-especiales",
+        "nombre": "Gourmet especiales",
+        "corto": "Especiales",
+        "color": "rosa",
+        "nota": "Elige entre **lomo de vaca madurada** o **pollo katsu**. Acompáñala con patatas (+1,00 €), boniatos (+1,50 €) o torreznos (+2,50 €).",
+        "opciones": "gourmet",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "bourbon",
+            "nombre": "Bourbon",
+            "detalle": "",
+            "descripcion": "Bacon, queso, cebolla crujiente y salsa bourbon.",
+            "precio_cent": 1250,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "mexicana",
+            "nombre": "Mexicana",
+            "detalle": "opción vegana",
+            "descripcion": "Jalapeños picantes, guacamole casero y cebolla morada.",
+            "precio_cent": 1100,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "llave-inglesa",
+            "nombre": "Llave inglesa",
+            "detalle": "",
+            "descripcion": "Doble smash, triple cheddar, triple bacon y salsa burger.",
+            "precio_cent": 1500,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "interstelar",
+            "nombre": "Interstelar",
+            "detalle": "",
+            "descripcion": "Carne madurada de wagyu nacional, mostaza Dijon y yema de huevo.",
+            "precio_cent": null,
+            "desde": false,
+            "agotado": true,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": "Próximamente"
+          }
+        ]
+      },
+      {
+        "id": "smash",
+        "nombre": "Smash burgers",
+        "corto": "Smash",
+        "color": "naranja",
+        "nota": "**Hazla doble smash:** otra carne, +2,00 €. Salsa extra a elegir, +0,50 €. Cualquier ingrediente extra, +1,00 €.",
+        "opciones": "smash",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "original-smash",
+            "nombre": "Original smash",
+            "detalle": "",
+            "descripcion": "Queso cheddar, pepinillos, cebolla caramelizada, ketchup y mostaza.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "guantes",
+            "nombre": "Guantes",
+            "detalle": "",
+            "descripcion": "Setas salteadas y mayo trufa bañadas con un fundido queso supremo.",
+            "precio_cent": 1100,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "crispi",
+            "nombre": "Crispi",
+            "detalle": "",
+            "descripcion": "Bacon, aros de cebolla, queso cheddar y cebolla frita con salsa bourbon.",
+            "precio_cent": 1000,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "papas",
+        "nombre": "Papas asás tradicionales",
+        "corto": "Papas asás",
+        "color": "naranja",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "Papa",
+        "visible": true,
+        "tarjeta_extra": {
+          "titulo": "¡Crea tu papa!",
+          "texto": "Propón tu combinación favorita: tu papa puede ser la siguiente de la carta.",
+          "boton": "Proponer",
+          "mensaje": "¡Quillos! Os propongo una papa para la carta:"
+        },
+        "productos": [
+          {
+            "id": "clasica-completa",
+            "nombre": "Clásica completa",
+            "detalle": "",
+            "descripcion": "Ali-oli, zanahoria, maíz, jamón, aceitunas, queso y atún.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "pulled-pork-papa",
+            "nombre": "Pulled pork",
+            "detalle": "",
+            "descripcion": "Queso cheddar fundido, salsa BBQ ahumada y cebolla crujiente.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "camperos",
+        "nombre": "Camperos tradicionales",
+        "corto": "Camperos",
+        "color": "rosa",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "Campero",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "maravilla",
+            "nombre": "Maravilla",
+            "detalle": "",
+            "descripcion": "Pollo en salsa de almendras y tomate natural.",
+            "precio_cent": 700,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "curry",
+            "nombre": "Curry",
+            "detalle": "",
+            "descripcion": "Pollo al curry con cebolla frita para un toque crujiente.",
+            "precio_cent": 700,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "mixto",
+            "nombre": "Mixto",
+            "detalle": "",
+            "descripcion": "El campero de \"toa la vía\", compi!",
+            "precio_cent": 600,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "cabrito",
+            "nombre": "Cabrito",
+            "detalle": "",
+            "descripcion": "Base de mermelada de tomate, pollo katsu, cebolla caramelizada, queso de cabra y nueces.",
+            "precio_cent": 850,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "serranito",
+            "nombre": "Serranito",
+            "detalle": "",
+            "descripcion": "Lechuga, tomate, cebolla, jamón serrano, queso y pimiento frito.",
+            "precio_cent": 700,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": true,
+            "etiqueta": ""
+          },
+          {
+            "id": "pollo-lomo",
+            "nombre": "Pollo/lomo",
+            "detalle": "",
+            "descripcion": "Lechuga, tomate, cebolla, jamón y queso con mayonesa.",
+            "precio_cent": 650,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "postres",
+        "nombre": "Postres caseros",
+        "corto": "Postres",
+        "color": "turquesa",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "",
+        "visible": true,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "brownie",
+            "nombre": "Brownie de chocolate",
+            "detalle": "",
+            "descripcion": "De chocolate intenso con un interior cremoso y fundente.",
+            "precio_cent": 550,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "tarta-queso",
+            "nombre": "Tarta de queso",
+            "detalle": "",
+            "descripcion": "Extremadamente cremosa y con una base crujiente de galleta.",
+            "precio_cent": 700,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "torrija-brioche",
+            "nombre": "Torrija brioche",
+            "detalle": "",
+            "descripcion": "De pan brioche caramelizada, con interior cremoso y acabado dorado.",
+            "precio_cent": 800,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      },
+      {
+        "id": "bebidas",
+        "nombre": "Bebidas",
+        "corto": "Bebidas",
+        "color": "naranja",
+        "nota": "",
+        "opciones": "",
+        "prefijo_pedido": "",
+        "visible": false,
+        "tarjeta_extra": null,
+        "productos": [
+          {
+            "id": "refresco",
+            "nombre": "Refresco",
+            "detalle": "",
+            "descripcion": "Coca-Cola, Zero, Fanta u otros refrescos.",
+            "precio_cent": 250,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "agua",
+            "nombre": "Agua",
+            "detalle": "",
+            "descripcion": "Agua mineral.",
+            "precio_cent": 180,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "cerveza",
+            "nombre": "Cerveza",
+            "detalle": "",
+            "descripcion": "Cerveza de barril o botellín.",
+            "precio_cent": 280,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "clara",
+            "nombre": "Clara",
+            "detalle": "",
+            "descripcion": "Clara con limón.",
+            "precio_cent": 280,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          },
+          {
+            "id": "cafe",
+            "nombre": "Café",
+            "detalle": "",
+            "descripcion": "Café solo, cortado o con leche.",
+            "precio_cent": 150,
+            "desde": false,
+            "agotado": false,
+            "nuevo": false,
+            "destacado": false,
+            "etiqueta": ""
+          }
+        ]
+      }
+    ]
+  },
+  "horario": {
+    "semana": {
+      "lun": [],
+      "mar": [
+        [
+          "18:00",
+          "01:00"
+        ]
+      ],
+      "mie": [
+        [
+          "18:00",
+          "01:00"
+        ]
+      ],
+      "jue": [
+        [
+          "18:00",
+          "01:00"
+        ]
+      ],
+      "vie": [
+        [
+          "13:00",
+          "01:00"
+        ]
+      ],
+      "sab": [
+        [
+          "13:00",
+          "01:00"
+        ]
+      ],
+      "dom": [
+        [
+          "13:00",
+          "18:00"
+        ]
+      ]
+    },
+    "excepciones": [],
+    "nota": ""
+  },
+  "contacto": {
+    "telefono": "682 93 88 45",
+    "whatsapp": "682 93 88 45",
+    "email": "info@yukana.es",
+    "direccion": "Plaza Gloria Fuertes, 3",
+    "cp": "29720",
+    "localidad": "La Cala del Moral (Rincón de la Victoria)",
+    "provincia": "Málaga",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=Yukana+Burger+Plaza+Gloria+Fuertes+3+La+Cala+del+Moral",
+    "instagram": "https://www.instagram.com/yukanaburger",
+    "facebook": "",
+    "tiktok": ""
+  }
+}
