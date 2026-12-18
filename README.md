@@ -47,7 +47,7 @@ En local el panel guarda directamente en `data/contenido.json`; la web local se 
 | `GITHUB_TOKEN` | Permite al panel guardar commits en este repositorio |
 | `GITHUB_REPO` / `GITHUB_BRANCH` | `LDiStefanoR/yukana-web` / `main` |
 
-La contraseña **no** está en el repositorio. Para cambiarla, edita `ADMIN_PASSWORD` en Vercel y vuelve a desplegar.
+La contraseña se cambia desde el panel (pestaña **Ayuda**, pide la actual y la nueva). Se guarda en `data/acceso.json` cifrada con scrypt y con `ADMIN_SECRET` como clave extra, así que no sirve de nada sin ese secreto. Si se olvida, borra `data/acceso.json` del repositorio y vuelve a valer `ADMIN_PASSWORD` de Vercel. Local y producción usan el mismo `ADMIN_SECRET`, así que la contraseña cambiada vale en los dos (tras `npm run sync`).
 
 ## Qué se puede editar en el panel
 

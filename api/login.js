@@ -12,7 +12,14 @@ module.exports = async function login(req, res) {
   } catch (e) {
     return json(res, 400, { error: e.message });
   }
-  if (!auth.passwordOk(cuerpo.password)) {
+  let ok;
+  try {
+    ok = await auth.passwordOk(cuerpo.password);
+  } catch (e) {
+    console.error("[api/login]", e);
+    return json(res, 500, { error: "No se pudo comprobar la contraseña. Prueba otra vez." });
+  }
+  if (!ok) {
     await pausa(800); // frena los intentos a lo bruto
     return json(res, 401, { error: "Contraseña incorrecta" });
   }

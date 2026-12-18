@@ -107,7 +107,7 @@
     </form></div>`;
   }
 
-  const PESTANAS = [["secciones", "Secciones"], ["productos", "Productos"], ["acomp", "Acompañantes"], ["promos", "Promociones"], ["datos", "Horario y datos"]];
+  const PESTANAS = [["secciones", "Secciones"], ["productos", "Productos"], ["acomp", "Acompañantes"], ["promos", "Promociones"], ["datos", "Horario y datos"], ["ayuda", "Ayuda"]];
   function vistaBarra() {
     return `<div class="barra"><div class="barra__fila">
         <h1><img src="/img/logo-220.webp" alt="" />Panel <span class="modo" title="${S.modo === "github" ? "Los cambios se publican como commit en GitHub y Vercel despliega solo" : "Los cambios se guardan en data/contenido.json de este ordenador"}">${S.modo === "github" ? "Producción" : "Local"}</span></h1>
@@ -350,11 +350,53 @@
   }
 
   
+  // ── Pestaña: Ayuda (y cambio de contraseña) ─────────────────────────────────
+  function vistaAyuda() {
+    const gh = S.modo === "github";
+    return `<h3 class="subtitulo">Cambiar la contraseña</h3>
+      <div class="acc"><div class="acc__cuerpo">
+        <form class="clave" data-form-clave autocomplete="off">
+          <label class="campo"><span>Contraseña actual</span><input type="password" name="actual" autocomplete="current-password" required /></label>
+          <label class="campo"><span>Contraseña nueva (mínimo 8 caracteres)</span><input type="password" name="nueva" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+          <label class="campo"><span>Repite la contraseña nueva</span><input type="password" name="repite" autocomplete="new-password" minlength="8" maxlength="100" required /></label>
+          <p class="error" data-error-clave></p>
+          <div class="acciones"><button class="btn btn--prim" type="submit">Cambiar contraseña</button></div>
+        </form>
+      </div></div>
+      <h3 class="subtitulo">Cómo funciona</h3>
+      <div class="acc"><div class="acc__cuerpo"><p class="ayuda">
+        • Para entrar al panel: mantén pulsado el logo de la web 3 segundos, o ve a <b>yukana.es/app</b>.<br>
+        • <b>Secciones</b>: los bloques de la carta. <b>Productos</b>: los platos y sus precios. <b>Acompañantes</b>: las preguntas que se hacen al pedir (carne, extras, quitar ingredientes…).<br>
+        • Los cambios no se ven en la web hasta pulsar <b>Guardar y publicar</b>. ${gh ? "La web se actualiza sola en 1 o 2 minutos." : "Estás en local: se guarda en este ordenador."}<br>
+        • Para poner algo en <b>negrita</b> en descripciones y promociones: **así**.<br>
+        • Los pedidos llegan por WhatsApp sin hora: son para recoger lo antes posible.
+      </p></div></div>`;
+  }
+
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest("[data-form-clave]");
+    if (!f) return;
+    e.preventDefault();
+    const err = $("[data-error-clave]", f);
+    err.textContent = "";
+    if (f.nueva.value !== f.repite.value) { err.textContent = "Las dos contraseñas nuevas no coinciden."; f.repite.select(); return; }
+    if (f.nueva.value === f.actual.value) { err.textContent = "La nueva tiene que ser distinta de la actual."; return; }
+    const b = f.querySelector("button"); b.disabled = true; b.textContent = "Cambiando…";
+    try {
+      await api("/api/clave", { method: "POST", body: JSON.stringify({ actual: f.actual.value, nueva: f.nueva.value }) });
+      f.reset();
+      avisar("Contraseña cambiada. La próxima vez entra con la nueva.");
+    } catch (x) {
+      if (x.status === 401) { vistaEntrada("La sesión caducó. Vuelve a entrar."); return; }
+      err.textContent = x.message;
+    } finally { b.disabled = false; b.textContent = "Cambiar contraseña"; }
+  });
+
   // ── Pintado ─────────────────────────────────────────────────────────────────
   function pintar() {
     const y = window.scrollY;
     R.cur = S.c;
-    const cuerpo = { secciones: vistaSecciones, productos: vistaProductos, acomp: vistaAcomp, promos: vistaPromos, datos: vistaDatos }[S.tab]();
+    const cuerpo = { secciones: vistaSecciones, productos: vistaProductos, acomp: vistaAcomp, promos: vistaPromos, datos: vistaDatos, ayuda: vistaAyuda }[S.tab]();
     app.innerHTML = `${vistaBarra()}<main>${cuerpo}</main>
       <div class="pie-guardar"><div><span data-estado-guardado></span><button class="btn btn--prim" data-a="guardar">Guardar y publicar</button></div></div>`;
     barraGuardar();

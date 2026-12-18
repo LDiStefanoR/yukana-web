@@ -34,7 +34,7 @@ const TIPOS = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
 };
-const API = { login: "login", logout: "logout", sesion: "sesion", contenido: "contenido" };
+const API = { login: "login", logout: "logout", sesion: "sesion", contenido: "contenido", clave: "clave" };
 
 function enviar(res, codigo, tipo, cuerpo) {
   res.writeHead(codigo, { "Content-Type": tipo, "Cache-Control": "no-store" });

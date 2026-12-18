@@ -136,3 +136,6 @@ details[open] summary { margin-bottom: 10px; }
 .item { display: grid; grid-template-columns: 1fr 78px auto auto auto; gap: 6px; align-items: center; }
 .item input { width: 100%; min-width: 0; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--borde); background: var(--negro); color: var(--tiza); }
 .modal .campo input, .modal .campo select, .modal .campo textarea { width: 100%; }
+
+.clave { display: grid; gap: 12px; max-width: 420px; }
+.clave .error { text-align: left; }
