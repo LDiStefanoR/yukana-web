@@ -10,7 +10,7 @@ La web de Yukana Burger (carta, promociones, pedido por WhatsApp, reserva de mes
 - Diseño y página de la web anterior (grafiti, pared de ladrillo, colores rosa/turquesa/naranja), sin frameworks.
 - **Todo el contenido vive en un único archivo: `data/contenido.json`** (carta, promociones, horario, contacto).
 - La página se genera con ese archivo (`lib/render.js` + `site/index.template.html`), así carga rápido y Google ve la carta completa.
-- El panel (`site/admin/`) edita ese archivo a través de `api/` (login con contraseña, sesión firmada de 12 h).
+- El panel (`site/yk-panel/`) edita ese archivo a través de `api/` (login con contraseña, sesión firmada de 12 h).
 
 ```
 data/contenido.json     ← el contenido (lo que edita el panel)

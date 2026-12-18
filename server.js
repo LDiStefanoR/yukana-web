@@ -57,7 +57,7 @@ const servidor = http.createServer(async (req, res) => {
       const plantilla = fs.readFileSync(path.join(SITE, "index.template.html"), "utf8");
       return enviar(res, 200, TIPOS[".html"], renderIndex(plantilla, contenido));
     }
-    if (ruta === "/yk-panel" || ruta === "/yk-panel/") ruta = "/admin/index.html";
+    if (ruta === "/yk-panel" || ruta === "/yk-panel/") ruta = "/yk-panel/index.html";
 
     const archivo = path.normalize(path.join(SITE, ruta));
     if (!archivo.startsWith(SITE + path.sep) || path.basename(archivo) === "index.template.html") return enviar(res, 404, TIPOS[".txt"], "No encontrado");

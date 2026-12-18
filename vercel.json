@@ -4,7 +4,6 @@
   "buildCommand": "node scripts/build.js",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/yk-panel", "destination": "/admin/index.html" }],
   "headers": [
     {
       "source": "/:path*",
@@ -29,7 +28,7 @@
       ]
     },
     {
-      "source": "/admin/:path*",
+      "source": "/yk-panel/:path*",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Cache-Control", "value": "no-store" }
